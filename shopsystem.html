@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌶️ Rawat Masala - Billing System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section-title {
+            color: #495057;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .rate-display {
+            font-size: 18px;
+            font-weight: 700;
+            color: #27ae60;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #27ae60;
+        }
+
+        .clear-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .clear-buttons button {
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .button-group button {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .bill-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .bill-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .bill-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bill-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .total-display {
+            font-size: 24px;
+            font-weight: 700;
+            color: #dc3545;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 3px solid #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .bottom-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .bottom-buttons button {
+            flex: 1;
+        }
+
+        .selected-row {
+            background: #e3f2fd !important;
+        }
+
+        @media (max-width: 768px) {
+            .button-group,
+            .clear-buttons,
+            .bottom-buttons {
+                flex-direction: column;
+            }
+
+            .container {
+                border-radius: 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-pepper-hot"></i> Rawat Masala Billing</h1>
+            <p>Professional Billing System</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Input Section -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i> Item Details
+                </div>
+
+                <!-- Masala Selection -->
+                <div class="form-group">
+                    <label for="masala-select"><i class="fas fa-mortar-pestle"></i> Masala Type:</label>
+                    <select id="masala-select" class="form-control">
+                        <option value="Dhaniya">Dhaniya</option>
+                        <option value="Haldi">Haldi</option>
+                        <option value="Lal Mirch">Lal Mirch</option>
+                        <option value="Jeera">Jeera</option>
+                        <option value="All in One Masala">All in One Masala</option>
+                        <option value="Dhaniya Mix">Dhaniya Mix</option>
+                        <option value="Garam Masala">Garam Masala</option>
+                        <option value="kali Mirch">kali Mirch</option>
+                        <option value="Dalchini">Dalchini</option>
+                        <option value="Badi Elaichi">Badi Elaichi</option>
+                        <option value="Laung">Laung</option>
+                        <option value="Choti Elaichi">Choti Elaichi</option>
+                    </select>
+                </div>
+
+                <!-- Form Selection -->
+                <div class="form-group">
+                    <label for="form-select"><i class="fas fa-shapes"></i> Form:</label>
+                    <select id="form-select" class="form-control">
+                        <option value="Ground">Ground</option>
+                    </select>
+                </div>
+
+                <!-- Rate Display -->
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Rate:</label>
+                    <div id="rate-display" class="rate-display">₹170/kg</div>
+                </div>
+
+                <!-- Quantity Input -->
+                <div class="form-group">
+                    <label for="quantity-input"><i class="fas fa-weight"></i> Quantity (grams):</label>
+                    <input type="number" id="quantity-input" class="form-control" placeholder="Enter grams" step="1" min="0">
+                </div>
+
+                <!-- Amount Input -->
+                <div class="form-group">
+                    <label for="amount-input"><i class="fas fa-rupee-sign"></i> Amount (₹):</label>
+                    <input type="number" id="amount-input" class="form-control" placeholder="Enter amount" step="0.01" min="0">
+                </div>
+
+                <!-- Clear Buttons -->
+                <div class="clear-buttons">
+                    <button type="button" id="clear-quantity" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Clear Quantity
+                    </button>
+                    <button type="button" id="clear-amount" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Clear Amount
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button type="button" id="add-to-bill" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add to Bill
+                </button>
+                <button type="button" id="clear-input" class="btn btn-warning">
+                    <i class="fas fa-broom"></i> Clear All Input
+                </button>
+            </div>
+
+            <!-- Current Bill Section -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-receipt"></i> Current Bill
+                </div>
+
+                <!-- Bill Table -->
+                <table class="bill-table" id="bill-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Item</th>
+                            <th>Form</th>
+                            <th>Qty (g)</th>
+                            <th>Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bill-items">
+                        <!-- Bill items will be added here -->
+                    </tbody>
+                </table>
+
+                <!-- Total Display -->
+                <div id="total-display" class="total-display">
+                    Total: ₹0.00
+                </div>
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="bottom-buttons">
+                <button type="button" id="delete-selected" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+                <button type="button" id="clear-bill" class="btn btn-warning">
+                    <i class="fas fa-trash-alt"></i> Clear All
+                </button>
+                <button type="button" id="generate-bill" class="btn btn-success">
+                    <i class="fas fa-file-invoice"></i> Generate & Save Bill
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Masala rates data
+        const MASALA_RATES = {
+            "Dhaniya": {"Raw": 170, "Ground": 200},
+            "Haldi": {"Raw": 240, "Ground": 260},
+            "Lal Mirch": {"Raw": 250, "Ground": 280},
+            "Jeera": {"Raw": 300, "Ground": 320},
+            "All in One Masala": {"Ground": 280},
+            "Dhaniya Mix": {"Ground": 250},
+            "Garam Masala": {"Ground": 900},
+            "kali Mirch": {"Raw": 1000},
+            "Dalchini": {"Raw": 400},
+            "Badi Elaichi": {"Raw": 2400},
+            "Laung": {"Raw": 1000},
+            "Choti Elaichi": {"Raw": 4000},
+        };
+
+        // Bill items array
+        let billItems = [];
+        let selectedRowIndex = -1;
+
+        // DOM Elements
+        const masalaSelect = document.getElementById('masala-select');
+        const formSelect = document.getElementById('form-select');
+        const rateDisplay = document.getElementById('rate-display');
+        const quantityInput = document.getElementById('quantity-input');
+        const amountInput = document.getElementById('amount-input');
+        const billTable = document.getElementById('bill-items');
+        const totalDisplay = document.getElementById('total-display');
+
+        // Initialize the form
+        function initializeForm() {
+            updateFormOptions();
+            updateRateDisplay();
+            setupEventListeners();
+        }
+
+        // Update form options based on selected masala
+        function updateFormOptions() {
+            const masala = masalaSelect.value;
+            const forms = Object.keys(MASALA_RATES[masala]);
+            
+            formSelect.innerHTML = '';
+            forms.forEach(form => {
+                const option = document.createElement('option');
+                option.value = form;
+                option.textContent = form;
+                formSelect.appendChild(option);
+            });
+        }
+
+        // Update rate display
+        function updateRateDisplay() {
+            const masala = masalaSelect.value;
+            const form = formSelect.value;
+            
+            if (MASALA_RATES[masala] && MASALA_RATES[masala][form]) {
+                const rate = MASALA_RATES[masala][form];
+                rateDisplay.textContent = `₹${rate}/kg`;
+            } else {
+                rateDisplay.textContent = '₹0.00/kg';
+            }
+        }
+
+        // Validate inputs
+        function validateInputs() {
+            const masala = masalaSelect.value;
+            const form = formSelect.value;
+            const grams = quantityInput.value.trim();
+            const amount = amountInput.value.trim();
+
+            if (!MASALA_RATES[masala]) {
+                alert('Please select a valid masala');
+                return null;
+            }
+
+            if (!MASALA_RATES[masala][form]) {
+                alert(`'${form}' not available for ${masala}`);
+                return null;
+            }
+
+            if (!grams && !amount) {
+                alert('Enter either quantity or amount');
+                return null;
+            }
+
+            try {
+                let gramsValue, amountValue, rate;
+
+                if (grams) {
+                    gramsValue = parseFloat(grams);
+                    if (gramsValue <= 0) {
+                        alert('Quantity must be positive');
+                        return null;
+                    }
+                    
+                    rate = MASALA_RATES[masala][form];
+                    amountValue = gramsValue * (rate / 1000);
+                } else if (amount) {
+                    amountValue = parseFloat(amount);
+                    if (amountValue <= 0) {
+                        alert('Amount must be positive');
+                        return null;
+                    }
+                    
+                    rate = MASALA_RATES[masala][form];
+                    gramsValue = (amountValue * 1000) / rate;
+                    amountValue = gramsValue * (rate / 1000);
+                }
+
+                return {
+                    masala,
+                    form,
+                    grams: gramsValue,
+                    amount: amountValue,
+                    rate
+                };
+            } catch (error) {
+                alert('Invalid input. Please enter valid numbers.');
+                return null;
+            }
+        }
+
+        // Add item to bill
+        function addToBill() {
+            const data = validateInputs();
+            if (!data) return;
+
+            const item = {
+                masala: data.masala,
+                form: data.form,
+                grams: data.grams,
+                amount: data.amount,
+                ratePerKg: data.rate
+            };
+
+            billItems.push(item);
+            updateBillTable();
+            updateTotal();
+            clearInputFields();
+        }
+
+        // Update bill table
+        function updateBillTable() {
+            billTable.innerHTML = '';
+            
+            billItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.onclick = () => selectRow(index);
+                
+                if (index === selectedRowIndex) {
+                    row.classList.add('selected-row');
+                }
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.masala}</td>
+                    <td>${item.form}</td>
+                    <td>${item.grams.toFixed(0)}g</td>
+                    <td>₹${item.amount.toFixed(2)}</td>
+                `;
+                
+                billTable.appendChild(row);
+            });
+        }
+
+        // Select a row
+        function selectRow(index) {
+            const rows = billTable.getElementsByTagName('tr');
+            for (let row of rows) {
+                row.classList.remove('selected-row');
+            }
+            
+            if (selectedRowIndex === index) {
+                selectedRowIndex = -1;
+            } else {
+                selectedRowIndex = index;
+                rows[index].classList.add('selected-row');
+            }
+        }
+
+        // Delete selected item
+        function deleteSelectedItem() {
+            if (selectedRowIndex === -1) {
+                alert('Please select an item to delete');
+                return;
+            }
+
+            if (confirm('Delete selected item from bill?')) {
+                billItems.splice(selectedRowIndex, 1);
+                selectedRowIndex = -1;
+                updateBillTable();
+                updateTotal();
+            }
+        }
+
+        // Update total amount
+        function updateTotal() {
+            const total = billItems.reduce((sum, item) => sum + item.amount, 0);
+            totalDisplay.textContent = `Total: ₹${total.toFixed(2)}`;
+        }
+
+        // Clear input fields
+        function clearInputFields() {
+            quantityInput.value = '';
+            amountInput.value = '';
+            quantityInput.focus();
+        }
+
+        // Clear all items
+        function clearAllItems() {
+            if (billItems.length === 0) return;
+            
+            if (confirm('Clear all items from bill?')) {
+                billItems = [];
+                selectedRowIndex = -1;
+                updateBillTable();
+                updateTotal();
+            }
+        }
+
+        // Generate and automatically save bill
+      // Generate and automatically save bill
+function generateAndSaveBill() {
+    if (billItems.length === 0) {
+        alert('No items in the bill');
+        return;
+    }
+
+    const total = billItems.reduce((sum, item) => sum + item.amount, 0);
+    let summary = "=".repeat(40) + "\n";
+    summary += "RAWAT MASALA - BILL SUMMARY\n";
+    summary += "=".repeat(40) + "\n\n";
+    summary += `Date: ${new Date().toLocaleString()}\n\n`;
+
+    billItems.forEach((item, index) => {
+        summary += `${index + 1}. ${item.masala} (${item.form})\n`;
+        summary += `   ${item.grams.toFixed(0)}g @ ₹${item.ratePerKg}/kg\n`;
+        summary += `   Amount: ₹${item.amount.toFixed(2)}\n\n`;
+    });
+
+    summary += "=".repeat(40) + "\n";
+    summary += `TOTAL: ₹${total.toFixed(2)}\n`;
+    summary += "=".repeat(40) + "\n\n";
+    summary += "Thank you for your purchase! 🛍️";
+
+    // Automatically save/download the bill
+    saveBillAutomatically(summary, total);
+}
+
+// Automatically save/download bill
+function saveBillAutomatically(billContent, total) {
+    try {
+        const blob = new Blob([billContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        
+        // Generate filename with timestamp
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
+        const timeStr = `${now.getHours().toString().padStart(2, '0')}${now.getMinutes().toString().padStart(2, '0')}${now.getSeconds().toString().padStart(2, '0')}`;
+        
+        // This filename will suggest the proper folder structure when downloaded
+        const filename = `Bill_Records/Bill_${dateStr}_${timeStr}.txt`;
+        
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        // Clear bill after saving
+        clearAllItems();
+        
+    } catch (error) {
+        alert(`Could not save bill: ${error.message}`);
+    }
+}
+
+        // Event handlers
+        function onMasalaChanged() {
+            updateFormOptions();
+            updateRateDisplay();
+        }
+
+        function onFormChanged() {
+            updateRateDisplay();
+        }
+
+        function onQuantityChanged() {
+            if (quantityInput.value.trim()) {
+                amountInput.value = '';
+            }
+        }
+
+        function onAmountChanged() {
+            if (amountInput.value.trim()) {
+                quantityInput.value = '';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            masalaSelect.addEventListener('change', onMasalaChanged);
+            formSelect.addEventListener('change', onFormChanged);
+            quantityInput.addEventListener('input', onQuantityChanged);
+            amountInput.addEventListener('input', onAmountChanged);
+
+            document.getElementById('clear-quantity').addEventListener('click', () => {
+                quantityInput.value = '';
+                quantityInput.focus();
+            });
+            
+            document.getElementById('clear-amount').addEventListener('click', () => {
+                amountInput.value = '';
+                amountInput.focus();
+            });
+
+            document.getElementById('add-to-bill').addEventListener('click', addToBill);
+            document.getElementById('clear-input').addEventListener('click', clearInputFields);
+            document.getElementById('delete-selected').addEventListener('click', deleteSelectedItem);
+            document.getElementById('clear-bill').addEventListener('click', clearAllItems);
+            document.getElementById('generate-bill').addEventListener('click', generateAndSaveBill);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && document.activeElement !== quantityInput && 
+                    document.activeElement !== amountInput) {
+                    addToBill();
+                }
+                if (e.key === 'Delete' && selectedRowIndex !== -1) {
+                    deleteSelectedItem();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initializeForm);
+
+        // Service Worker for offline capability
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered');
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
